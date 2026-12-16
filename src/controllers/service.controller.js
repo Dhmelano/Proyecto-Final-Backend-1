@@ -1,0 +1,62 @@
+export default class ServiceController {
+    constructor(serviceService) {
+        this.serviceService = serviceService;
+    }
+    
+
+    async getAll(req, res) {
+        try {
+            const { category, available, page = 1, limit = 10, sortBy = 'price', order = 'asc' } = req.query;
+            const filters = {
+                category,
+                available,
+                page,
+                limit,
+                sortBy,
+                order
+            };
+            const result = await this.serviceService.getServices(filters);
+            return res.status(200).json({ status: 'success', ...result });
+        } catch (error) {
+            return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
+        }
+    }
+
+
+    async getById(req, res) {
+        try {
+            const service = await this.serviceService.getServiceById(req.params.id);
+            return res.status(200).json({ status: 'success', payload: service });
+        } catch (error) {
+            return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
+        }
+    }
+
+    async createService(req, res) {
+        try {
+            console.log('BODY RECIBIDO:', req.body);
+            const service = await this.serviceService.addService(req.body);
+            return res.status(201).json({ status: 'success', payload: service });
+        } catch (error) {
+            return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
+        }
+    }
+
+    async putUpDate(req, res) {
+        try {
+            const service = await this.serviceService.updateService(req.params.id, req.body);
+            return res.status(200).json({ status: 'success', payload: service });
+        } catch (error) {
+            return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
+        }
+    }
+
+    async deletService(req, res) {
+        try {
+            const deleted = await this.serviceService.deleteService(req.params.id);
+            return res.status(200).json({ status: 'success', payload: deleted });
+        } catch (error) {
+            return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
+        }
+    }
+}

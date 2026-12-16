@@ -1,0 +1,22 @@
+<h1>Servicios Disponibles</h1>
+
+<ul id="productList">
+    {{#each services}}
+    <li>
+        <h3 class="card-title">{{name}}</h3>
+        <div class="card-details">
+            <p class="card-price">${{price}}</p>
+            <span>{{description}}</span>
+            <span>Duración: {{duration}} min</span>
+            <span>Categoría: {{category}}</span>
+            <span>Estado: {{#if available}}Disponible{{else}}No disponible{{/if}}</span>
+        </div>
+        <a href="/views/services/{{_id}}">
+            <button type="button">Ver Detalle</button>
+        </a>
+    </li>
+    {{/each}}
+</ul>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/socket.js"></script>

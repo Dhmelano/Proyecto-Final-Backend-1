@@ -1,0 +1,143 @@
+# Sistema backend de turnos y reservas
+
+API backend para gestionar servicios y reservas de turnos.
+
+# Tecnologías:
+
+Node.js (v22.x LTS)
+Express
+MongoDB Atlas & Mongoose
+ES Modules (ESM) con import / export
+Zod
+Express Handlebars
+Socket.io (Comunicación en tiempo real)
+
+
+# Instalar las dependencias ejecutando:
+
+npm install (Dependencia)
+
+# Para ejecutar el servidro:
+
+Modo desarrollo: 
+
+npm run dev
+
+Modo producción:
+
+npm start
+
+El servidor se iniciará por defecto en `http://localhost:8080`.
+
+# Dependencias insataladas :  
+
+"dotenv": "^18.0.7"
+"mongoose": "^9.13.1" 
+"express": "^5.3.0"
+"express-handlebars": "^8.0.6"
+"socket.io": "^4.8.4"
+"zod": "^4.6.7"
+
+# Variables de entorno : 
+
+PORT
+APP_NAME
+ENV
+MONGO_DB_URI
+
+# Metodos de service:
+
+getServices() -> GET /api/services -> Obtener la lista completa.
+getServiceById(id) -> GET /api/services/:id -> Busca un servicio por id
+addService(data) -> POST /api/services -> Crear un nuevo servicio pasando los campos obligatorios.
+updateService(id, updatedData) -> PUT /api/services/:id -> Actualiza propiedades sin alterar el id.
+deleteService(id) -> DELETE /api/services/:id -> Elimina un servicio existente.
+
+# Metodos de booking: 
+
+getBookings() -> GET /api/bookings -> Obtenest la lista completa de reservas.
+getBookingById() -> GET /api/bookings/:bid ->	busca una reserva por id.
+createBooking() -> POST /api/bookings -> Crea una nueva reserva.
+addServiceToBooking() -> POST /api/bookings/:bid/services/:sid -> Agrega un servicio a la reserva
+
+# Vistas:
+
+GET /views/services —> Listado de servicios.
+GET /views/services/:id —> Detalle de un servicio.
+GET /views/create-services —> Formulario de creación de servicios.
+GET /views/bookings —> Listado de reservas.
+
+# Iniciar en modo desarrollo (recarga automática):
+
+npm run dev
+Ejecuta node --watch src/server.js para reiniciar el servidor automáticamente ante cambios.
+
+Por defecto, el servidor se iniciará en http://localhost:8080/.
+
+# Iniciar en producción / modo estándar:
+
+npm start
+Ejecuta node src/server.js.
+
+# Rutas para probar el proyecto 
+
+http://localhost:8080/api/bookings/id/service/id (post) 
+http://localhost:8080/api/bookings/id     (post)
+http://localhost:8080/api/bookings  	(post)
+
+http://localhost:8080/api/services (get)
+http://localhost:8080/api/services/id (get)
+http://localhost:8080/api/services (post)
+http://localhost:8080/api/services/id (put)
+http://localhost:8080/api/services/id (delet)
+
+# Rutas views para probar el proyecto 
+
+http://localhost:8080/views/services
+http://localhost:8080/views/create-services
+http://localhost:8080/views/bookings
+
+
+# Formato de respuesta Services y Bookings:
+
+
+	{
+    "status": "success",
+    "payload": [
+      {
+        "_id": "6b11f7bcba157f7943945ee7",
+        "name": "Corte de cabello y barba",
+        "description": "Corte clásico con perfilado de barba y toalla caliente",
+        "duration": 45,
+        "price": 15000,
+        "category": "Barberia",
+        "available": true
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "limit": 10,
+    "totalPages": 1,
+    "hasPrevPage": false,
+    "hasNextPage": false
+  }
+
+Bookings : 
+
+	{
+    "clientName": "Juan Pérez",
+    "clientEmail": "juan@mail.com",
+    "date": "2026-11-20",
+    "time": "15:00",
+    "status": "pending",
+    "services": [
+      {
+        "service": "3",
+        "quantity": 4
+      },
+    ]
+     
+    }
+
+
+   

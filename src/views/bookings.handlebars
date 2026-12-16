@@ -1,0 +1,31 @@
+<h1>Reservas</h1>
+
+{{#each bookings}}
+<article>
+    <h2>Reserva #{{#if _id}}{{_id}}{{else}}{{id}}{{/if}}</h2>
+    <p>Cliente: {{clientName}}</p>
+    <p>Email: {{clientEmail}}</p>
+    <p>Fecha: {{date}}</p>
+    <p>Hora: {{time}}</p>
+    <p>Estado: {{status}}</p>
+
+    <h3>Servicios</h3>
+    <ul>
+        {{#each services}}
+        <li>
+            {{#if service.name}}
+                {{service.name}} — Cantidad: {{quantity}} — ${{service.price}}
+            {{else}}
+                Servicio ID: {{service}} — Cantidad: {{quantity}}
+            {{/if}}
+        </li>
+        {{else}}
+        <li>Sin servicios asociados</li>
+        {{/each}}
+    </ul>
+
+    <a href="/views/bookings/{{#if _id}}{{_id}}{{else}}{{id}}{{/if}}">Ver detalle</a>
+</article>
+{{else}}
+<p>No hay reservas</p>
+{{/each}}

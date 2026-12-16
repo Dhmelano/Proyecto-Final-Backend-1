@@ -1,0 +1,21 @@
+
+<p><a href="/views/services"> volver al listado </a> </p>
+
+{{#if error }}
+
+<p>{{error}}</p>
+
+{{else}}
+<article>
+    <h1>{{service.name}}</h1>
+    <p><strong>Descripción:</strong>{{service.description}}</p>
+    <p><strong>Duracion:</strong>{{service.duration}}</p>
+    <p><strong>Precio:</strong>{{service.price}}</p>
+    <p><strong>Categoria:</strong>{{service.category}}</p>
+</article>
+
+{{/if}}
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script src="/js/socket.js"></script>
