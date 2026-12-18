@@ -39,6 +39,26 @@ export default class BookingController {
             return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
         }
     }
+
+    async putServiceQuantity(req, res) {
+        try {
+            const { bid, sid } = req.params;
+            const updated = await this.bookingService.updateServiceQuantity(bid, sid, req.body.quantity);
+            return res.status(200).json({ status: 'success', payload: updated });
+        } catch (error) {
+            return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
+        }
+    }
+
+    async deleteServiceFromBooking(req, res) {
+        try {
+            const { bid, sid } = req.params;
+            const updated = await this.bookingService.removeServiceFromBooking(bid, sid);
+            return res.status(200).json({ status: 'success', payload: updated });
+        } catch (error) {
+            return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
+        }
+    }
 }
 
 

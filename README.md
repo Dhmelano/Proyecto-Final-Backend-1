@@ -40,10 +40,12 @@ El servidor se iniciará por defecto en `http://localhost:8080`.
 
 # Variables de entorno : 
 
-PORT
-APP_NAME
-ENV
-MONGO_DB_URI
+Creá un archivo .env en la raíz del proyecto con las siguientes variables:
+
+PORT=8080
+APP_NAME="SISTEMA BACKEND DE TURNOS Y RESERVA"
+NODE_ENV=DEV
+MONGO_DB_URI=mongodb+srv://usuario.pfuca4q.mongodb.net/
 
 # Metodos de service:
 
@@ -59,6 +61,8 @@ getBookings() -> GET /api/bookings -> Obtenest la lista completa de reservas.
 getBookingById() -> GET /api/bookings/:bid ->	busca una reserva por id.
 createBooking() -> POST /api/bookings -> Crea una nueva reserva.
 addServiceToBooking() -> POST /api/bookings/:bid/services/:sid -> Agrega un servicio a la reserva
+updateServiceQuantity() -> PUT /api/bookings/:bid/services/:sid -> Actualiza la cantidad de un servicio en la reserva
+removeServiceFromBooking() -> DELETE /api/bookings/:bid/services/:sid -> Elimina un servicio de la reserva
 
 # Vistas:
 
@@ -81,9 +85,12 @@ Ejecuta node src/server.js.
 
 # Rutas para probar el proyecto 
 
+http://localhost:8080/api/bookings  	(get)
+http://localhost:8080/api/bookings/id     (get)
+http://localhost:8080/api/bookings (post)
 http://localhost:8080/api/bookings/id/service/id (post) 
-http://localhost:8080/api/bookings/id     (post)
-http://localhost:8080/api/bookings  	(post)
+http://localhost:8080/api/bookings/id/service/id (put)
+http://localhost:8080/api/bookings/id/service/id (delet)  
 
 http://localhost:8080/api/services (get)
 http://localhost:8080/api/services/id (get)

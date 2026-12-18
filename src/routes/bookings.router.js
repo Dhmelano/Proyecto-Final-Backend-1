@@ -3,7 +3,8 @@ import { BookingMongoDao } from '../dao/bookingMongo.dao.js';
 import { ServiceMongoDao } from '../dao/serviceMongo.dao.js';
 import BookingService from '../services/booking.service.js';
 import BookingController from '../controllers/booking.controller.js';
-import {validate,CreateBookingSchema,BookingServiceParamsSchema} from '../middlewares/validate.middlewares.js';
+import {validate,CreateBookingSchema,BookingServiceParamsSchema,UpdateBookingServiceSchema} from '../middlewares/validate.middlewares.js';
+
 
 const bookingMongoDao = new BookingMongoDao();
 const serviceMongoDao = new ServiceMongoDao();
@@ -20,6 +21,10 @@ router.get('/:id', (req, res) => bookingController.getById(req, res));
 router.post('/', validate(CreateBookingSchema, 'body'), (req, res) => bookingController.createBooking(req, res));
 
 router.post('/:bid/services/:sid',validate(BookingServiceParamsSchema, 'params'),(req, res) => bookingController.postServiceToBooking(req, res));
+
+router.put('/:bid/services/:sid', validate(BookingServiceParamsSchema, 'params'), validate(UpdateBookingServiceSchema, 'body'), (req, res) => bookingController.putServiceQuantity(req, res));
+
+router.delete('/:bid/services/:sid', validate(BookingServiceParamsSchema, 'params'), (req, res) => bookingController.deleteServiceFromBooking(req, res));
 
 export default router;
 

@@ -2,13 +2,14 @@ import * as z from 'zod';
 
 const objectIdRegex = /^[0-9a-fA-F]{24}$/;
 
+const categories = ["Barberia","Spa y Masajes","Estética","Manicuría"]
 
 const ServiceSchema = z.object({
     name: z.string(),
     description: z.string(),
     duration: z.number().positive(),
     price: z.number().min(0),
-    category: z.string(),
+    category: z.enum(categories),
     available: z.boolean().optional()
 });
 
@@ -43,6 +44,10 @@ export const CreateBookingSchema = z.object({
 export const BookingServiceParamsSchema = z.object({
     bid: z.string().regex(objectIdRegex, 'El ID de la reserva no es válido'),
     sid: z.string().regex(objectIdRegex, 'El ID del servicio no es válido')
+});
+
+export const UpdateBookingServiceSchema = z.object({
+    quantity: z.number().int().min(1, 'La cantidad debe ser al menos 1')
 });
 
 export const validate = (schema, source = 'body') => (req, res, next) => {

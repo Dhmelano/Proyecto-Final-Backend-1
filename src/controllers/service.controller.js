@@ -2,7 +2,7 @@ export default class ServiceController {
     constructor(serviceService) {
         this.serviceService = serviceService;
     }
-    
+
 
     async getAll(req, res) {
         try {
@@ -21,7 +21,17 @@ export default class ServiceController {
             return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
         }
     }
-
+    /*
+        async servicesAll(req, res) {
+            try {
+                const { category, available } = req.query;
+                const { payload: services } = await this.serviceService.getServices({ category, available });
+                return res.render('services', { services });
+            } catch (error) {
+                return res.status(error.statusCode || 500).render('services', { error: error.message });
+            }
+        }
+    */
 
     async getById(req, res) {
         try {
@@ -36,6 +46,7 @@ export default class ServiceController {
         try {
             console.log('BODY RECIBIDO:', req.body);
             const service = await this.serviceService.addService(req.body);
+            req.app.get('io')?.emit('servicesUpdated', service);
             return res.status(201).json({ status: 'success', payload: service });
         } catch (error) {
             return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
@@ -45,6 +56,7 @@ export default class ServiceController {
     async putUpDate(req, res) {
         try {
             const service = await this.serviceService.updateService(req.params.id, req.body);
+            req.app.get('io')?.emit('servicesUpdated', service);
             return res.status(200).json({ status: 'success', payload: service });
         } catch (error) {
             return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
@@ -54,6 +66,8 @@ export default class ServiceController {
     async deletService(req, res) {
         try {
             const deleted = await this.serviceService.deleteService(req.params.id);
+            req.app.get('io')?.emit('servicesUpdated', { _id: req.params.id, deleted: true });
+
             return res.status(200).json({ status: 'success', payload: deleted });
         } catch (error) {
             return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });

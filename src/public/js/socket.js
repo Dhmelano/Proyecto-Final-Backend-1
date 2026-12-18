@@ -23,7 +23,6 @@ if (form) {
             if (response.ok) {
                 alert('Servicio creado exitosamente');
                 mensaje.innerHTML = `<p style="color: green;">Servicio creado: ${result.payload.name}</p>`;
-                socket.emit('servicesUpdated', result.payload);
                 form.reset();
             } else if (response.status === 400) {
                 alert('Hubo un error al validar los datos');
@@ -39,7 +38,14 @@ const list = document.getElementById('productList');
 
 if (list) {
     socket.on('servicesUpdated', (service) => {
-        const li = document.createElement('li');
+        if (service.deleted) {
+            list.querySelector(`li[data-id="${service._id}"]`)?.remove();
+            return;
+        }
+
+        const existingLi = list.querySelector(`li[data-id="${service._id}"]`);
+        const li = existingLi || document.createElement('li');
+        li.setAttribute('data-id', service._id);
         li.innerHTML = `
             <h3 class="card-title">${service.name}</h3>
             <div class="card-details">
@@ -53,6 +59,7 @@ if (list) {
                 <button type="button">Ver Detalle</button>
             </a>
         `;
-        list.appendChild(li);
+        if (!existingLi) list.appendChild(li);
     });
 }
+

@@ -59,7 +59,7 @@ export default class BookingService {
             booking.services = [];
         }
 
-        
+
         const existingIndex = booking.services.findIndex(
             (item) => String(item.service?._id || item.service) === String(serviceId)
         );
@@ -68,6 +68,41 @@ export default class BookingService {
             booking.services[existingIndex].quantity += 1;
         } else {
             booking.services.push({ service: String(serviceId), quantity: 1 });
+        }
+
+        return await this.bookingRepository.updateBooking(bookingId, booking);
+    }
+
+    async updateServiceQuantity(bookingId, serviceId, quantity) {
+        const booking = await this.bookingRepository.getBookingById(bookingId);
+        if (!booking) {
+            throw new CustomError(`Reserva con ID ${bookingId} no encontrada`, 404);
+        }
+
+        const existingIndex = booking.services.findIndex(
+            (item) => String(item.service?._id || item.service) === String(serviceId)
+        );
+        if (existingIndex === -1) {
+            throw new CustomError(`Servicio con ID ${serviceId} no encontrado en la reserva`, 404);
+        }
+
+        booking.services[existingIndex].quantity = quantity;
+        return await this.bookingRepository.updateBooking(bookingId, booking);
+    }
+
+    async removeServiceFromBooking(bookingId, serviceId) {
+        const booking = await this.bookingRepository.getBookingById(bookingId);
+        if (!booking) {
+            throw new CustomError(`Reserva con ID ${bookingId} no encontrada`, 404);
+        }
+
+        const initialLength = booking.services.length;
+        booking.services = booking.services.filter(
+            (item) => String(item.service?._id || item.service) !== String(serviceId)
+        );
+
+        if (booking.services.length === initialLength) {
+            throw new CustomError(`Servicio con ID ${serviceId} no encontrado en la reserva`, 404);
         }
 
         return await this.bookingRepository.updateBooking(bookingId, booking);
