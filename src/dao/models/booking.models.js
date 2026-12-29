@@ -25,7 +25,7 @@ const bookingSchema = new mongoose.Schema({
     timestamps: true
 });
 
-//prueba
+
 bookingSchema.index(
     { date: 1, time: 1, "service.service": 1 },
     {
@@ -36,7 +36,7 @@ bookingSchema.index(
         }
     }
 )
-//fin
+
 
 export const BookingModels = mongoose.model("bookings", bookingSchema);
 

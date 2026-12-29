@@ -2,14 +2,10 @@ export default class BookingRepository {
     constructor(dao) {
         this.dao = dao;
     }
-
-    //probando el tema de validar reservas
     
     async findConflict(date, time) {
         throw new Error('Not Implemented')
     }
-    
-    //fin
 
     async findAll() {
         return await this.dao.readAll();
@@ -40,11 +36,9 @@ export default class BookingRepository {
         return bookings[index];
     }
 
-    //probando agregaciones
     async availableByDate (date){
         throw new Error ('Not implemented.')
     }
-    //fin
-
+    
 
 }

@@ -33,19 +33,12 @@ export default class BookingService {
         if (!Array.isArray(services)) {
             throw new CustomError('El campo services debe ser un arreglo', 400);
         }
-        //prueba
-        //await this.bookingRepository.availableByDate(date);
-        //fin
-
-        //provando la validacion de reserva
-
+        
         const conflict = await this.bookingRepository.findConflict(date, time, services)
         if (conflict) {
             throw new CustomError('Ya existe una reserva para este servicio en la misma fecha y hora', 409)
         }
-
-
-        //fin
+       
 
 
 
@@ -74,18 +67,12 @@ export default class BookingService {
         if (!booking) {
             throw new CustomError(`Reserva con ID ${bookingId} no encontrada`, 404);
         }
-
-        //probando 
-        
-
+    
         const conflict = await this.bookingRepository.findConflict(booking.date, booking.time, [{ service: serviceId }]);
         if (conflict && String(conflict._id) !== String(bookingId)) {
             throw new CustomError('Ya existe una reserva para este servicio en la misma fecha y hora', 409);
         }
 
-
-
-        //fin
 
         if (!Array.isArray(booking.services)) {
             booking.services = [];

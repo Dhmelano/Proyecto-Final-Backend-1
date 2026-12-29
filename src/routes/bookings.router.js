@@ -16,7 +16,6 @@ const router = Router();
 
 router.get('/', (req, res) => bookingController.getAll(req, res));
 
-//router.get('/:id', (req, res) => bookingController.getById(req, res));
 router.get('/:id', validate(ServiceByIdSchema, 'params'), (req, res) => bookingController.getById(req, res));
 
 router.post('/', validate(CreateBookingSchema, 'body'), (req, res) => bookingController.createBooking(req, res));

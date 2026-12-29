@@ -27,15 +27,7 @@ export class ServiceMongoDao extends ServiceRepository {
         const sortByPrice = {
             [filters.sortBy || 'price']: filters.order === 'desc' ? -1 : 1
         };
-        /*
-                return {
-                    payload: await ServiceModels.find(filterDb).skip(skip).limit(Number(filters.limit) || 10).sort(sortByPrice).lean(),
-                    total: await ServiceModels.countDocuments(filterDb),
-                    page: Number(filters.page) || 1,
-                    limit: Number(filters.limit) || 10,
-                    totalPages: Math.ceil((await ServiceModels.countDocuments(filterDb)) / (Number(filters.limit) || 10)) || 1
-                };
-        */
+        
         return {
             payload: await ServiceModels.find(filterDb).skip(skip).limit(Number(filters.limit) || 10).sort(sortByPrice).lean(),
             total: await ServiceModels.countDocuments(filterDb),
@@ -51,12 +43,7 @@ export class ServiceMongoDao extends ServiceRepository {
         this.validateId(id);
         return await ServiceModels.findById(id).lean();
     }
-/*
-    async deleteService(id) {
-        this.validateId(id);
-        return await ServiceModels.findByIdAndDelete(id);
-    }
-*/
+
     async deleteService(id) {
         this.validateId(id);
         const deleted = await ServiceModels.findByIdAndDelete(id);
