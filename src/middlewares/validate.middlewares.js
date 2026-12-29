@@ -5,8 +5,8 @@ const objectIdRegex = /^[0-9a-fA-F]{24}$/;
 const categories = ["Barberia","Spa y Masajes","Estética","Manicuría"]
 
 const ServiceSchema = z.object({
-    name: z.string(),
-    description: z.string(),
+    name: z.string().trim().min(1),
+    description: z.string().trim().min(1),
     duration: z.number().positive(),
     price: z.number().min(0),
     category: z.enum(categories),
@@ -25,7 +25,7 @@ export const UpdateServiceSchema = ServiceSchema.partial()
 
 
 export const ServiceQuerySchema = z.object({
-    category: z.string().optional(),
+    category: z.enum(categories, { message: 'Categoría de filtro inválida' }).optional(),
     available: z.enum(['true', 'false']).transform((val) => val === 'true').optional(),
     page: z.coerce.number().int().min(1).default(1),
     limit: z.coerce.number().int().min(1).max(100).default(10),
@@ -37,10 +37,15 @@ export const ServiceQuerySchema = z.object({
 export const CreateBookingSchema = z.object({
     clientName: z.string().trim().min(1, 'El nombre es obligatorio'),
     clientEmail: z.string().trim().email('El correo electrónico no es válido'),
-    date: z.string().trim().min(1),
-    time: z.string().trim().min(1)
+    date: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, 'La fecha debe tener formato YYYY-MM-DD'),
+    time: z.string().trim().regex(/^\d{2}:\d{2}$/, 'La hora debe tener formato HH:mm'),
+    services: z.array(
+        z.object({
+            service: z.string().regex(objectIdRegex, 'ID de servicio inválido'),
+            quantity: z.number().int().min(1).default(1)
+        })
+    ).optional().default([])
 });
-
 export const BookingServiceParamsSchema = z.object({
     bid: z.string().regex(objectIdRegex, 'El ID de la reserva no es válido'),
     sid: z.string().regex(objectIdRegex, 'El ID del servicio no es válido')

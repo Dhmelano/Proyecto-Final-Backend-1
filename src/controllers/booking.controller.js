@@ -5,12 +5,13 @@ export default class BookingController {
 
     async getAll(req, res) {
         try {
-            const bookings = await this.bookingService.getBookings();
+            const bookings = await this.bookingService.getBookings(req.query.date);
             return res.status(200).json({ status: 'success', payload: bookings });
         } catch (error) {
             return res.status(error.statusCode || 500).json({ status: 'error', message: error.message });
         }
     }
+
 
     async getById(req, res) {
         try {

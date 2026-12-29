@@ -53,7 +53,8 @@ export default class ServiceService {
             duration: Number(duration),
             price: Number(price),
             category: String(category).trim(),
-            available: available === true || available === 'true',
+            available: available === undefined ? true : (available === true || available === 'true'),
+
         };
 
         return await this.serviceRepository.addService(formattedService);

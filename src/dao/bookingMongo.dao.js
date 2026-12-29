@@ -33,4 +33,41 @@ export class BookingMongoDao extends BookingRepository {
             .lean();
     }
 
+
+    //probando la validacion de reserva
+    /*
+    async findConflict(date, time, serviceId) {
+        console.log("BUSCANDO CONFLICTO:", date, time)
+        return BookingModels.findOne({
+            date: date,
+            time: time,
+            'service.service': serviceId
+        }).lean();
+    }
+    //fin
+    */
+
+    async findConflict(date, time, services) {
+        if (!services || services.length === 0) return null;
+        const ids = services.map(s => s.service);
+        return await BookingModels.findOne({
+            date: date,
+            time: time,
+            'services.service': { $in: ids },
+            //active: true
+        }).lean();
+    }
+
+
+    async availableByDate(date) {
+        return await BookingModels.aggregate([
+            { $match: { date: date, status: "pending" } },
+            {$unwind: "$services"},
+            { $group: { _id: "$services.service", totalBookings: { $sum: 1 } } },
+            {$lookup: {from: "services",localField: "_id",foreignField: "_id",as: "service"}},
+            {$project: {_id: 1,totalBookings: 1,serviceName: { $arrayElemAt: ["$service.name", 0] }}}
+        ]);
+    }
+
+
 }

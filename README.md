@@ -13,6 +13,21 @@ Express Handlebars
 Socket.io (Comunicación en tiempo real)
 
 
+# Aquitectura del proyecto
+
+Separación de responsabilidades por capas dentro de src/:
+
+• Routes (Definición de endpoints).
+• Controllers (Gestión de peticiones y respuestas HTTP).
+• Services (Lógica y reglas de negocio).
+• Repository Contratos base de acceso 
+• Dao (Operaciones de persistencia).
+• Models (Esquemas y modelos).
+• Middlewares (Middlewares de validación con Zod).
+• Config (Configuración de variables de entorno).
+• Views (Plantillas Handlebars).
+
+
 # Instalar las dependencias ejecutando:
 
 npm install (Dependencia)
@@ -71,6 +86,18 @@ GET /views/services/:id —> Detalle de un servicio.
 GET /views/create-services —> Formulario de creación de servicios.
 GET /views/bookings —> Listado de reservas.
 
+
+# Consultas avanzadas de servicios (GET /api/services)
+
+El endpoint GET /api/services admite los siguientes parámetros por query string, combinables entre sí:
+
+• category: Filtrar por categoría (Barberia, Spa y Masajes, Estética, Manicuría).
+• available: Filtrar por disponibilidad (true o false).
+• page: Número de página (valor por defecto: 1).
+• limit: Cantidad de resultados por página, máximo 100 (valor por defecto: 10).
+• sortBy: Ordenar por price o duration (valor por defecto: price).
+• order: Orden ascendente (asc) o descendente (desc) (valor por defecto: asc).
+
 # Iniciar en modo desarrollo (recarga automática):
 
 npm run dev
@@ -101,6 +128,8 @@ http://localhost:8080/api/services/id (delet)
 # Rutas views para probar el proyecto 
 
 http://localhost:8080/views/services
+http://localhost:8080/views/availability
+http://localhost:8080/views/services/:id
 http://localhost:8080/views/create-services
 http://localhost:8080/views/bookings
 
@@ -148,3 +177,18 @@ Bookings :
 
 
    
+# Validaciones realizadas (Zod)
+
+Esquemas de validación con Zod reutilizables:
+
+• POST /api/services: Valida campos obligatorios, tipos de datos, duration > 0, price >=0 y categorías permitidas.
+• PUT /api/services/:sid: Valida formato ObjectId del identificador, admite actualizaciones parciales de los campos permitidos, rechaza objetos vacíos y no permite modificar el identificador.
+• POST /api/bookings: Valida datos del cliente (clientName), formato de correo electrónico (clientEmail), fecha (date) y hora (time).
+• POST /api/bookings/:bid/services/:sid: Valida el formato ObjectId de ambos identificadores y verifica que ambos recursos existan en MongoDB antes de asociarlos.
+
+# Vistas en tiempo real (Socket.io)
+
+ http://localhost:8080/views/services
+ http://localhost:8080/views/availability
+
+ 

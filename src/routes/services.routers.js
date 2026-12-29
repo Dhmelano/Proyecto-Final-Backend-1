@@ -20,7 +20,7 @@ router.post('/', validate(ServiceSchema, 'body'), (req, res) => serviceControlle
 
 router.put('/:id', validate(ServiceByIdSchema, 'params'), validate(UpdateServiceSchema, 'body'),(req, res) => serviceController.putUpDate(req, res));
 
-router.delete('/:id', (req, res) => serviceController.deletService(req, res));
+router.delete('/:id', validate(ServiceByIdSchema, 'params'), (req, res) => serviceController.deletService(req, res));
 
 export default router;
 

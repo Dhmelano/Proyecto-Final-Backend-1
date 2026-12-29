@@ -6,6 +6,7 @@ import viewRouter from './routes/views.router.js';
 import path from 'path';
 
 const app = express();
+app.set('json spaces', 2);
 
 app.use(express.json());
 
